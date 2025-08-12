@@ -1,0 +1,14 @@
+version: "3.8"
+
+services:
+  kanidmd:
+    image: opensuse/leap:latest
+    command: /bin/sh
+    stdin_open: true   # equivalent to -i
+    tty: true          # equivalent to -t
+    volumes:
+      - kanidmd:/data
+    restart: "no"      # mimic --rm (no restart)
+
+volumes:
+  kanidmd:
